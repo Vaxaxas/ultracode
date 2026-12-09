@@ -1,8 +1,8 @@
 # Ultracode
 
-A Claude Code-style **dynamic workflow** engine for AI agents — deterministic, code-owned multi-agent orchestration that produces deeper, more reliable output. Built for research and code review.
+A Claude Code-style **dynamic workflow** engine for AI agents that runs in **Gemini web task mode** — deterministic, code-owned multi-agent orchestration that produces deeper, more reliable output. Built for research and code review.
 
-Ultracode ports the Claude Code Dynamic Workflows pattern onto an agent tool-bridge model. Instead of letting an LLM improvise orchestration turn by turn, a plain Python state machine owns the plan, loops, deduplication, schema validation, and stopping rules. Isolated subagents perform focused reasoning in fresh context windows, while the main agent stays a thin dispatcher.
+Ultracode ports the Claude Code Dynamic Workflows pattern onto Gemini's web task mode, where the main agent acts as a tool bridge and dispatches subagents. Instead of letting an LLM improvise orchestration turn by turn, a plain Python state machine owns the plan, loops, deduplication, schema validation, and stopping rules. Isolated subagents perform focused reasoning in fresh context windows, while the main agent stays a thin dispatcher.
 
 ## Why code-owned orchestration
 
@@ -95,4 +95,4 @@ See `references/patterns.md` for map-reduce reviews, wave pipelines, risk-gated 
 
 Ultracode is opt-in by design: use it when a task genuinely needs multi-agent orchestration. It is not a fit for trivial edits, single-file fixes, or work that requires mid-run human decisions. Fan out readers, never writers; quarantine untrusted input in read-only workers; bound every loop.
 
-The included skill targets a tool-bridge harness (originally Gemini's `invoke_subagent` / `execute_bash` tooling). The runtime itself is harness-agnostic — only the dispatch loop in `SKILL.md` needs adapting for another agent.
+The included skill targets Gemini web task mode (`invoke_subagent` / `execute_bash` tooling). The runtime itself is harness-agnostic — only the dispatch loop in `SKILL.md` needs adapting for another agent.
